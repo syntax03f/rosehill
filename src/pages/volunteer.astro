@@ -23,12 +23,57 @@ import { site } from '../data/site';
 		</ul>
 
 		<h2>Sign up</h2>
-		<!-- Netlify Forms volunteer signup goes here (separate task). -->
 		<p>
-			The online signup form is coming soon. In the meantime, email us at
-			<a href={`mailto:${site.email}`}>{site.email}</a> and tell us how you
-			would like to help.
+			Tell us a little about yourself and how you would like to help. Fields
+			marked with an asterisk (*) are required. You can also email us at
+			<a href={`mailto:${site.email}`}>{site.email}</a>.
 		</p>
+
+		<form
+			name="volunteer"
+			method="POST"
+			action="/volunteer/thanks/"
+			data-netlify="true"
+			netlify-honeypot="bot-field"
+		>
+			<input type="hidden" name="form-name" value="volunteer" />
+			<p class="hidden" aria-hidden="true">
+				<label>Leave this field empty: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+			</p>
+
+			<p>
+				<label for="name">Name *</label>
+				<input id="name" name="name" type="text" autocomplete="name" required />
+			</p>
+			<p>
+				<label for="email">Email *</label>
+				<input id="email" name="email" type="email" autocomplete="email" required />
+			</p>
+			<p>
+				<label for="phone">Phone (optional)</label>
+				<input id="phone" name="phone" type="tel" autocomplete="tel" />
+			</p>
+
+			<fieldset>
+				<legend>Areas of interest</legend>
+				<label class="check"><input type="checkbox" name="interests" value="Preservation and grounds" /> Preservation and grounds work days</label>
+				<label class="check"><input type="checkbox" name="interests" value="Events" /> Event planning and hosting</label>
+				<label class="check"><input type="checkbox" name="interests" value="History and photography" /> Photography, research and storytelling</label>
+				<label class="check"><input type="checkbox" name="interests" value="Outreach and fundraising" /> Outreach and fundraising</label>
+				<label class="check"><input type="checkbox" name="interests" value="Other" /> Something else</label>
+			</fieldset>
+
+			<p>
+				<label for="availability">When are you usually available?</label>
+				<input id="availability" name="availability" type="text" placeholder="For example, Saturday mornings" />
+			</p>
+			<p>
+				<label for="message">Anything else you would like us to know?</label>
+				<textarea id="message" name="message" rows="5"></textarea>
+			</p>
+
+			<button class="button" type="submit">Send</button>
+		</form>
 
 		<p class="placeholder-note">
 			Placeholder text. Final wording will come from the foundation.
@@ -39,5 +84,45 @@ import { site } from '../data/site';
 <style>
 	.prose {
 		max-width: 44rem;
+	}
+	.hidden {
+		display: none;
+	}
+	form label {
+		display: block;
+		font-weight: 600;
+		margin-bottom: 0.25rem;
+	}
+	form .check {
+		font-weight: 400;
+		margin-bottom: 0.5rem;
+	}
+	input[type='text'],
+	input[type='email'],
+	input[type='tel'],
+	textarea {
+		width: 100%;
+		padding: 0.6rem 0.75rem;
+		border: 2px solid var(--brown-light);
+		border-radius: var(--radius);
+		font: inherit;
+		color: var(--brown);
+		background: var(--white);
+	}
+	fieldset {
+		border: 2px solid var(--brown-light);
+		border-radius: var(--radius);
+		margin: 1rem 0;
+		padding: 0.75rem 1rem;
+	}
+	legend {
+		font-weight: 600;
+		padding-inline: 0.25rem;
+	}
+	button.button {
+		border: 0;
+		font: inherit;
+		font-weight: 600;
+		cursor: pointer;
 	}
 </style>
