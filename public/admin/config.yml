@@ -1,0 +1,92 @@
+# Decap CMS configuration. Edits are saved to GitHub and Netlify rebuilds the site.
+backend:
+  name: github
+  repo: syntax03f/rosehill
+  branch: main
+  # Netlify acts as the OAuth proxy for GitHub login (set up under
+  # Netlify site settings > Access & security > OAuth).
+  base_url: https://api.netlify.com
+  auth_endpoint: auth
+
+# Draft -> In Review -> Ready. Each edit becomes a pull request with its own
+# Netlify deploy preview; publishing merges it into main.
+publish_mode: editorial_workflow
+
+media_folder: public/uploads
+public_folder: /uploads
+
+site_url: https://rosehillheritagefoundation.org
+display_url: https://rosehillheritagefoundation.org
+
+collections:
+  - name: events
+    label: Events
+    label_singular: Event
+    folder: src/content/events
+    create: true
+    extension: md
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}} ({{date}})"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Start date and time, widget: datetime }
+      - { name: endDate, label: End date and time, widget: datetime, required: false }
+      - { name: location, label: Location, widget: string, required: false }
+      - { name: summary, label: Short summary, widget: text }
+      - { name: image, label: Image, widget: image, required: false }
+      - { name: imageAlt, label: Image description (for screen readers), widget: string, required: false }
+      - { name: body, label: Details, widget: markdown, required: false }
+
+  - name: news
+    label: News
+    label_singular: News post
+    folder: src/content/news
+    create: true
+    extension: md
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}} ({{date}})"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Publish date, widget: datetime }
+      - { name: summary, label: Short summary, widget: text }
+      - { name: image, label: Image, widget: image, required: false }
+      - { name: imageAlt, label: Image description (for screen readers), widget: string, required: false }
+      - { name: body, label: Story, widget: markdown }
+
+  - name: preservation
+    label: Preservation activities
+    label_singular: Preservation activity
+    folder: src/content/preservation
+    create: true
+    extension: md
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: summary, label: Short summary, widget: text }
+      - label: Status
+        name: status
+        widget: select
+        options:
+          - { label: Planned, value: planned }
+          - { label: In progress, value: in-progress }
+          - { label: Completed, value: completed }
+        default: planned
+      - { name: image, label: Image, widget: image, required: false }
+      - { name: imageAlt, label: Image description (for screen readers), widget: string, required: false }
+      - { name: body, label: Details, widget: markdown, required: false }
+
+  - name: gallery
+    label: Photo gallery
+    label_singular: Photo
+    folder: src/content/gallery
+    create: true
+    extension: md
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Date, widget: datetime }
+      - { name: image, label: Photo, widget: image }
+      - { name: imageAlt, label: Photo description (for screen readers), widget: string }
+      - { name: caption, label: Caption, widget: string, required: false }
+
+# Page text for the existing pages is managed in code for now; it can move
+# here as a "pages" file collection once the foundation supplies final copy.
