@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+
+const social = [
+	{ label: 'Facebook', url: site.social.facebook },
+	{ label: 'Instagram', url: site.social.instagram },
+	{ label: 'YouTube', url: site.social.youtube },
+].filter((s) => s.url);
+---
+
+<BaseLayout
+	title="Contact"
+	description="Get in touch with the Rose Hill Heritage Foundation."
+>
+	<div class="container section prose">
+		<h1>Contact us</h1>
+		<p>
+			Questions, memories to share, or interested in helping? We would love to
+			hear from you.
+		</p>
+
+		<h2>Email</h2>
+		<p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+
+		{
+			social.length > 0 && (
+				<>
+					<h2>Follow us</h2>
+					<ul>
+						{social.map((s) => (
+							<li>
+								<a href={s.url} rel="noopener">
+									{s.label}
+								</a>
+							</li>
+						))}
+					</ul>
+				</>
+			)
+		}
+
+		<h2>Location</h2>
+		<p>Address and directions will be added here.</p>
+
+		<p class="placeholder-note">
+			Placeholder text. Final details will come from the foundation.
+		</p>
+	</div>
+</BaseLayout>
+
+<style>
+	.prose {
+		max-width: 44rem;
+	}
+</style>

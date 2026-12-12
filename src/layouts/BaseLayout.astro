@@ -1,13 +1,16 @@
 ---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+
 interface Props {
 	title?: string;
 	description?: string;
 }
 
-const {
-	title = 'Rose Hill Heritage Foundation',
-	description = 'Preserving the history and heritage of Rose Hill.',
-} = Astro.props;
+const { title, description = site.tagline } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : site.name;
 ---
 
 <!doctype html>
@@ -17,28 +20,19 @@ const {
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="description" content={description} />
 		<meta name="generator" content={Astro.generator} />
+		<meta property="og:title" content={fullTitle} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
-		<title>{title}</title>
+		<title>{fullTitle}</title>
 	</head>
 	<body>
-		<slot />
+		<a class="skip-link" href="#main">Skip to main content</a>
+		<Header />
+		<main id="main">
+			<slot />
+		</main>
+		<Footer />
 	</body>
 </html>
-
-<style is:global>
-	:root {
-		--brown: #4a2c1d;
-		--brown-light: #6b4430;
-		--pink: #e8a0b4;
-		--green: #5d7f5a;
-		--cream: #fbf6f1;
-	}
-	body {
-		margin: 0;
-		font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-		color: var(--brown);
-		background: var(--cream);
-		line-height: 1.6;
-	}
-</style>

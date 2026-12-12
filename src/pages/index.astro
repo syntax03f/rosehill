@@ -1,22 +1,63 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
 ---
 
-<BaseLayout>
-	<main>
-		<h1>Rose Hill Heritage Foundation</h1>
-		<p>Our new website is coming soon.</p>
-	</main>
+<BaseLayout description={site.tagline}>
+	<section class="hero">
+		<div class="container">
+			<h1>{site.name}</h1>
+			<p class="lead">{site.tagline}</p>
+			<p>
+				<a class="button" href="/volunteer/">Volunteer with us</a>
+				<a class="button secondary" href="/about/">Our mission</a>
+			</p>
+		</div>
+	</section>
+
+	<section class="section container">
+		<h2>What we do</h2>
+		<div class="card-grid">
+			<div class="card">
+				<h3>Preserve</h3>
+				<p>
+					Caring for the church building, grounds and cemetery so future
+					generations can experience them.
+				</p>
+			</div>
+			<div class="card">
+				<h3>Gather</h3>
+				<p>
+					Hosting community events that celebrate the history of Rose Hill
+					and bring neighbors together.
+				</p>
+			</div>
+			<div class="card">
+				<h3>Remember</h3>
+				<p>
+					Collecting photographs, stories and records of the people who
+					shaped this place.
+				</p>
+			</div>
+		</div>
+		<p class="placeholder-note">
+			Placeholder text. Final wording will come from the foundation.
+		</p>
+	</section>
 </BaseLayout>
 
 <style>
-	main {
-		max-width: 40rem;
-		margin: 4rem auto;
-		padding: 0 1rem;
-		text-align: center;
+	.hero {
+		background: var(--green-soft);
+		border-bottom: 6px solid var(--pink);
+		padding-block: 4rem;
 	}
-	h1 {
-		color: var(--brown);
+	.lead {
+		font-size: 1.35rem;
+		max-width: 40rem;
+	}
+	.button {
+		margin-right: 0.75rem;
+		margin-bottom: 0.5rem;
 	}
 </style>

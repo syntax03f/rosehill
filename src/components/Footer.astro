@@ -1,0 +1,97 @@
+---
+import { site, nav } from '../data/site';
+
+const social = [
+	{ label: 'Facebook', url: site.social.facebook },
+	{ label: 'Instagram', url: site.social.instagram },
+	{ label: 'YouTube', url: site.social.youtube },
+].filter((s) => s.url);
+
+const year = new Date().getFullYear();
+---
+
+<footer>
+	<div class="container grid">
+		<div>
+			<h2>{site.name}</h2>
+			<p>{site.tagline}</p>
+			<p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+		</div>
+		<nav aria-label="Footer">
+			<h2>Explore</h2>
+			<ul>
+				{nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+			</ul>
+		</nav>
+		<div>
+			<h2>Stay connected</h2>
+			{
+				social.length > 0 && (
+					<ul>
+						{social.map((s) => (
+							<li>
+								<a href={s.url} rel="noopener">
+									{s.label}
+								</a>
+							</li>
+						))}
+					</ul>
+				)
+			}
+			<!-- Newsletter signup form goes here once the MailerLite task is done. -->
+			<p class="note">Newsletter signup coming soon.</p>
+		</div>
+	</div>
+	<p class="container copyright">
+		&copy; {year}
+		{site.name}
+	</p>
+</footer>
+
+<style>
+	footer {
+		background: var(--brown);
+		color: var(--white);
+		padding-block: 2.5rem 1.5rem;
+		margin-top: 3rem;
+	}
+	footer :global(h2),
+	footer :global(p) {
+		color: var(--white);
+	}
+	h2 {
+		font-size: 1.15rem;
+		margin-top: 0;
+	}
+	.grid {
+		display: grid;
+		gap: 2rem;
+		grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+	}
+	ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	li {
+		margin-bottom: 0.4rem;
+	}
+	a {
+		color: var(--white);
+	}
+	a:hover {
+		color: var(--pink);
+	}
+	footer :global(:focus-visible) {
+		outline-color: var(--pink);
+	}
+	.note {
+		font-size: 0.95rem;
+	}
+	.copyright {
+		margin-top: 2rem;
+		padding-top: 1rem;
+		border-top: 1px solid var(--brown-light);
+		font-size: 0.9rem;
+	}
+</style>

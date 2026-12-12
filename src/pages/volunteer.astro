@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+	title="Volunteer"
+	description="Volunteer with the Rose Hill Heritage Foundation."
+>
+	<div class="container section prose">
+		<h1>Volunteer</h1>
+		<p>
+			We rely on neighbors and friends to keep this place cared for. Whether
+			you have an hour or a season, there is a job for you.
+		</p>
+
+		<h2>Ways to help</h2>
+		<ul>
+			<li>Preservation and grounds work days</li>
+			<li>Event planning and hosting</li>
+			<li>Photography, research and storytelling</li>
+			<li>Outreach and fundraising</li>
+		</ul>
+
+		<h2>Sign up</h2>
+		<!-- Netlify Forms volunteer signup goes here (separate task). -->
+		<p>
+			The online signup form is coming soon. In the meantime, email us at
+			<a href={`mailto:${site.email}`}>{site.email}</a> and tell us how you
+			would like to help.
+		</p>
+
+		<p class="placeholder-note">
+			Placeholder text. Final wording will come from the foundation.
+		</p>
+	</div>
+</BaseLayout>
+
+<style>
+	.prose {
+		max-width: 44rem;
+	}
+</style>
