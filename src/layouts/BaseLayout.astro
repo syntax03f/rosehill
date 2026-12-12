@@ -1,0 +1,44 @@
+---
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = 'Rose Hill Heritage Foundation',
+	description = 'Preserving the history and heritage of Rose Hill.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content={description} />
+		<meta name="generator" content={Astro.generator} />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+		<title>{title}</title>
+	</head>
+	<body>
+		<slot />
+	</body>
+</html>
+
+<style is:global>
+	:root {
+		--brown: #4a2c1d;
+		--brown-light: #6b4430;
+		--pink: #e8a0b4;
+		--green: #5d7f5a;
+		--cream: #fbf6f1;
+	}
+	body {
+		margin: 0;
+		font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+		color: var(--brown);
+		background: var(--cream);
+		line-height: 1.6;
+	}
+</style>
