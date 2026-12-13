@@ -4,6 +4,10 @@ export const site = {
 	shortName: 'Rose Hill Heritage',
 	tagline: 'Preserving the history and heritage of Rose Hill.',
 	email: 'info@rosehillheritagefoundation.org',
+	// Default preview image for shared links (Facebook, X, text messages).
+	// Put a 1200x630 PNG or JPG in /public and enter its path, e.g. '/share.jpg'.
+	// Pages with their own photo use that photo instead.
+	shareImage: '',
 	// Time zone used to display event times. Placeholder: confirm with the foundation.
 	timeZone: 'America/New_York',
 	// Leave a URL empty until the account exists; empty links are not rendered.

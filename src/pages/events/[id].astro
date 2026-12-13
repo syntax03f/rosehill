@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import { resolveImage } from '../../lib/images';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatDateTime, iso } from '../../lib/format';
+import { site } from '../../data/site';
 
 export async function getStaticPaths() {
 	const events = await getCollection('events');
@@ -14,9 +15,20 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 const { title, date, endDate, location, summary, image, imageAlt } = entry.data;
 const img = resolveImage(image);
+const eventLd = {
+	'@type': 'Event',
+	name: title,
+	description: summary,
+	startDate: iso(date),
+	...(endDate && { endDate: iso(endDate) }),
+	eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+	eventStatus: 'https://schema.org/EventScheduled',
+	...(location && { location: { '@type': 'Place', name: location, address: location } }),
+	organizer: { '@type': 'Organization', name: site.name, url: new URL('/', Astro.site).href },
+};
 ---
 
-<BaseLayout title={title} description={summary}>
+<BaseLayout title={title} description={summary} image={img} jsonLd={eventLd}>
 	<article class="container section prose">
 		<p><a href="/events/">&larr; All events</a></p>
 		<h1>{title}</h1>

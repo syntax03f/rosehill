@@ -16,7 +16,7 @@ const { title, summary, status, image, imageAlt } = entry.data;
 const img = resolveImage(image);
 ---
 
-<BaseLayout title={title} description={summary}>
+<BaseLayout title={title} description={summary} image={img}>
 	<article class="container section prose">
 		<p><a href="/preservation/">&larr; All preservation work</a></p>
 		<h1>{title}</h1>

@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import { resolveImage } from '../../lib/images';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatDate, iso } from '../../lib/format';
+import { site } from '../../data/site';
 
 export async function getStaticPaths() {
 	const posts = await getCollection('news');
@@ -14,9 +15,17 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 const { title, date, summary, image, imageAlt } = entry.data;
 const img = resolveImage(image);
+const articleLd = {
+	'@type': 'NewsArticle',
+	headline: title,
+	description: summary,
+	datePublished: iso(date),
+	author: { '@type': 'Organization', name: site.name },
+	publisher: { '@type': 'Organization', name: site.name },
+};
 ---
 
-<BaseLayout title={title} description={summary}>
+<BaseLayout title={title} description={summary} image={img} jsonLd={articleLd}>
 	<article class="container section prose">
 		<p><a href="/news/">&larr; All news</a></p>
 		<h1>{title}</h1>
