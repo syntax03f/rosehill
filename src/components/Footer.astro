@@ -1,5 +1,6 @@
 ---
 import { site, nav } from '../data/site';
+import NewsletterForm from './NewsletterForm.astro';
 
 const social = [
 	{ label: 'Facebook', url: site.social.facebook },
@@ -38,8 +39,9 @@ const year = new Date().getFullYear();
 					</ul>
 				)
 			}
-			<!-- Newsletter signup form goes here once the MailerLite task is done. -->
-			<p class="note">Newsletter signup coming soon.</p>
+			<h2>Quarterly newsletter</h2>
+			<NewsletterForm />
+			<p class="note"><a href="/newsletter/">About the newsletter</a></p>
 		</div>
 	</div>
 	<p class="container copyright">

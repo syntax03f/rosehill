@@ -12,6 +12,17 @@ export const site = {
 		instagram: '',
 		youtube: '',
 	},
+	// MailerLite embedded signup form. Fill both values to switch the signup
+	// form on: accountId from Integrations > Developer API (universal snippet),
+	// formId from Sites > Forms > Embedded forms (the data-form value).
+	newsletter: {
+		accountId: '',
+		formId: '',
+		// Fallback if embedded forms are unavailable: the public URL of a
+		// MailerLite landing page with a signup form. Used only when the
+		// embed values above are empty.
+		signupUrl: 'https://preview.mailerlite.io/forms/2865072/206704086067709762/share',
+	},
 };
 
 export const nav = [

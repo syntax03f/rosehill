@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+	title="Newsletter"
+	description="Subscribe to the Rose Hill Heritage Foundation quarterly newsletter."
+>
+	<div class="container section prose">
+		<h1>Quarterly newsletter</h1>
+		<p>
+			Four times a year we share preservation progress, upcoming events and
+			stories from Rose Hill. Enter your email below to receive it.
+		</p>
+
+		<NewsletterForm />
+
+		<h2>Your privacy</h2>
+		<p>
+			We use your email address only to send the newsletter. We never sell or
+			share it. After you sign up you will get a message asking you to confirm
+			your address, and every issue includes a link to unsubscribe at any time.
+			Questions? Write to
+			<a href={`mailto:${site.email}`}>{site.email}</a>.
+		</p>
+		<p class="placeholder-note">
+			Placeholder text. Final wording will come from the foundation.
+		</p>
+	</div>
+</BaseLayout>
+
+<style>
+	.prose {
+		max-width: 44rem;
+	}
+</style>
