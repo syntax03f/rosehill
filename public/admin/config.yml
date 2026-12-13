@@ -17,8 +17,8 @@ publish_mode: editorial_workflow
 media_folder: src/assets/uploads
 public_folder: ../../assets/uploads
 
-site_url: https://rosehillheritagefoundation.org
-display_url: https://rosehillheritagefoundation.org
+site_url: https://www.rosehillheritagefoundation.org
+display_url: https://www.rosehillheritagefoundation.org
 
 collections:
   - name: events

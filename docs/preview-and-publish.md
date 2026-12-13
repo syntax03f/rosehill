@@ -5,7 +5,7 @@ gets its own preview web address first, so you can check it before it is live.
 
 ## For editors
 
-1. Go to `https://rosehillheritagefoundation.org/admin/` and choose **Login with GitHub**.
+1. Go to `https://www.rosehillheritagefoundation.org/admin/` and choose **Login with GitHub**.
 2. Pick a section (Events, News, Preservation, Photo gallery) and choose **New**, or open an existing item to change it.
 3. Fill in the form and choose **Save**. The item is now a **Draft**. The live site has not changed.
 4. Open the **Workflow** tab (top of the page). Your draft is in the **Drafts** column. After a minute or two it shows a **Check for Preview** link. Open it to see exactly how the change will look.
