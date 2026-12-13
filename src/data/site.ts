@@ -25,6 +25,14 @@ export const site = {
 	},
 };
 
+// Stripe Payment Links for the Donate page. Paste each link here once it exists
+// (leave empty until then; the Donate page and menu item stay hidden/neutral).
+// Do not add any tax-deductibility wording until the foundation is registered.
+export const donate = {
+	oneTime: '',
+	monthly: '',
+};
+
 export const nav = [
 	{ href: '/', label: 'Home' },
 	{ href: '/about/', label: 'About' },
@@ -33,5 +41,6 @@ export const nav = [
 	{ href: '/gallery/', label: 'Gallery' },
 	{ href: '/news/', label: 'News' },
 	{ href: '/volunteer/', label: 'Volunteer' },
+	...(donate.oneTime || donate.monthly ? [{ href: '/donate/', label: 'Donate' }] : []),
 	{ href: '/contact/', label: 'Contact' },
 ];
