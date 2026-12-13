@@ -29,18 +29,17 @@ You need a free GitHub account. Turn on two-factor authentication for it.
 
 ## 2. Publish something
 
-Everything follows the same steps. Nothing goes live until you press Publish.
+Everything follows the same steps. There is no draft or preview step, so check
+your work before you publish.
 
 1. Pick a section on the left: **Events**, **News**, **Preservation activities**
    or **Photo gallery**. Choose **New**.
-2. Fill in the form and choose **Save**. It is now a **Draft** and the live site
-   has not changed.
-3. Open the **Workflow** tab. After a minute or two your draft shows a
-   **Check for Preview** link. Open it to see how the page will look.
-4. Move the card to **In review**, then **Ready**.
-5. Choose **Publish**, then **Publish now**. It is live in about a minute.
+2. Fill in the form. The editor shows a live preview pane beside it.
+3. Choose **Publish**, then **Publish now**. It is live in about a minute.
 
-To throw away a draft, open it and choose **Delete unpublished entry**.
+Each publish uses one of the site's limited Netlify build credits, so make all
+your changes to an item first and publish once, rather than publishing small
+fixes repeatedly.
 
 ### Adding an event
 
@@ -67,10 +66,9 @@ completed) so it appears under the right heading.
 
 ### Things to know
 
-- **Preview links are public.** Anyone with the link can see them, so keep
-  private information out of drafts.
+- **Publishing is immediate.** There are no drafts or preview links. Whatever
+  you publish goes live, so proofread first.
 - **Deleting something already published removes it from the site immediately.**
-  There is no preview step for deletions.
 - If a published item shows without its photo, the photo did not upload
   properly. Open the item, add the image again and republish. The rest of the
   site is not affected.
@@ -118,10 +116,10 @@ Fill in the **Owner** and **Second admin** columns as accounts are created.
 
 | Account | What it does | Status | Owner | Second admin |
 | --- | --- | --- | --- | --- |
-| Namecheap | Owns the domain `rosehillheritagefoundation.org` and handles the foundation email (`info@`) | In use | | |
-| Netlify | Hosts the website, receives volunteer sign-ups, handles editor login | In use (site `rosehill-tiq3`) | | |
+| Namecheap | Owns the domain `rosehillheritagefoundation.org` and handles the foundation email (`info@`) | In use | | syntax03f |
+| Netlify | Hosts the website, receives volunteer sign-ups, handles editor login | In use (site `rosehill-tiq3`) | | syntax03f |
 | GitHub (repository `syntax03f/rosehill`) | Stores the website and every edit | In use | `syntax03f` | |
-| GitHub OAuth app | Lets editors log in to the editor with GitHub | In use, belongs to the account that created it | | |
+| GitHub OAuth app | Lets editors log in to the editor with GitHub | In use, belongs to the account that created it | syntax03f | |
 | MailerLite | Newsletter list and sending | In use | | |
 | Stripe | Donations | Not created yet | | |
 | Facebook Page, Instagram, YouTube | Social media | Not created yet | | |
@@ -172,7 +170,7 @@ or to the registered foundation.
 6. **Stripe and social accounts:** add the new person as an administrator or
    manager, then remove the old one. Update the bank account if it changes.
 7. Change passwords on shared accounts and generate fresh recovery codes.
-8. Test: log in to `/admin/`, publish a draft and delete it, send a MailerLite
+8. Test: log in to `/admin/`, publish a test item and delete it, send a MailerLite
    test, and confirm the volunteer form notification still reaches the right inbox.
 9. Record the date and new owners in the table above.
 

@@ -8,9 +8,9 @@ backend:
   base_url: https://api.netlify.com
   auth_endpoint: auth
 
-# Draft -> In Review -> Ready. Each edit becomes a pull request with its own
-# Netlify deploy preview; publishing merges it into main.
-publish_mode: editorial_workflow
+# Simple mode: Publish commits straight to main, which costs one Netlify build.
+# (editorial_workflow opened a PR and deploy preview per draft, using extra
+# Netlify build credits.)
 
 # Photos live inside src/ so Astro can resize and compress them at build time.
 # The path stored in each entry is relative to the content file.
