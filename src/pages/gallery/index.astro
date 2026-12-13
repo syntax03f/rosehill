@@ -3,12 +3,14 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { Image, getImage } from 'astro:assets';
 import { formatDate } from '../../lib/format';
+import { resolveImage } from '../../lib/images';
 
-const photos = (await getCollection('gallery')).sort(
-	(a, b) => b.data.date.getTime() - a.data.date.getTime(),
-);
+const photos = (await getCollection('gallery'))
+	.map((p) => ({ ...p, img: resolveImage(p.data.image) }))
+	.filter((p) => p.img)
+	.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 const full = await Promise.all(
-	photos.map(async (p) => (await getImage({ src: p.data.image, width: 1600 })).src),
+	photos.map(async (p) => (await getImage({ src: p.img!, width: 1600 })).src),
 );
 ---
 
@@ -28,7 +30,7 @@ const full = await Promise.all(
 							<figure>
 								<a href={full[i]}>
 									<Image
-										src={p.data.image}
+										src={p.img!}
 										alt={p.data.imageAlt}
 										width={480}
 										loading="lazy"

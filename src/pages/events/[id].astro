@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import { Image } from 'astro:assets';
+import { resolveImage } from '../../lib/images';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatDateTime, iso } from '../../lib/format';
 
@@ -12,6 +13,7 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const { title, date, endDate, location, summary, image, imageAlt } = entry.data;
+const img = resolveImage(image);
 ---
 
 <BaseLayout title={title} description={summary}>
@@ -29,7 +31,7 @@ const { title, date, endDate, location, summary, image, imageAlt } = entry.data;
 			}
 		</p>
 		{location && <p class="meta">Location: {location}</p>}
-		{image && <Image src={image} alt={imageAlt ?? ''} width={800} />}
+		{img && <Image src={img} alt={imageAlt ?? ''} width={800} />}
 		<p class="summary">{summary}</p>
 		<Content />
 	</article>

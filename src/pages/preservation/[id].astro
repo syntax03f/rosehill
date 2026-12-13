@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import { Image } from 'astro:assets';
+import { resolveImage } from '../../lib/images';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { statusLabels } from '../../lib/format';
 
@@ -12,6 +13,7 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const { title, summary, status, image, imageAlt } = entry.data;
+const img = resolveImage(image);
 ---
 
 <BaseLayout title={title} description={summary}>
@@ -19,7 +21,7 @@ const { title, summary, status, image, imageAlt } = entry.data;
 		<p><a href="/preservation/">&larr; All preservation work</a></p>
 		<h1>{title}</h1>
 		<p class="badge">Status: {statusLabels[status]}</p>
-		{image && <Image src={image} alt={imageAlt ?? ''} width={800} />}
+		{img && <Image src={img} alt={imageAlt ?? ''} width={800} />}
 		<p class="summary">{summary}</p>
 		<Content />
 	</article>

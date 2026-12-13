@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
+import { resolveImage } from '../lib/images';
 
 interface Props {
 	href: string;
@@ -8,16 +8,17 @@ interface Props {
 	summary: string;
 	meta?: string;
 	metaDateTime?: string;
-	image?: ImageMetadata;
+	image?: string;
 	imageAlt?: string;
 	badge?: string;
 }
 const { href, title, summary, meta, metaDateTime, image, imageAlt, badge } =
 	Astro.props;
+const img = resolveImage(image);
 ---
 
 <article class="card entry">
-	{image && <Image src={image} alt={imageAlt ?? ''} width={640} loading="lazy" />}
+	{img && <Image src={img} alt={imageAlt ?? ''} width={640} loading="lazy" />}
 	<h3><a href={href}>{title}</a></h3>
 	{badge && <p class="badge">{badge}</p>}
 	{meta && <p class="meta"><time datetime={metaDateTime}>{meta}</time></p>}
