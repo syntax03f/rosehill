@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EntryCard from '../../components/EntryCard.astro';
+import { formatDate, iso } from '../../lib/format';
+
+const posts = (await getCollection('news')).sort(
+	(a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+---
+
+<BaseLayout
+	title="News"
+	description="News and updates from the Rose Hill Heritage Foundation."
+>
+	<div class="container section">
+		<h1>News</h1>
+		{
+			posts.length === 0 ? (
+				<p>No news yet. Please check back soon.</p>
+			) : (
+				<div class="card-grid">
+					{posts.map((p) => (
+						<EntryCard
+							href={`/news/${p.id}/`}
+							title={p.data.title}
+							summary={p.data.summary}
+							meta={formatDate(p.data.date)}
+							metaDateTime={iso(p.data.date)}
+							image={p.data.image}
+							imageAlt={p.data.imageAlt}
+						/>
+					))}
+				</div>
+			)
+		}
+	</div>
+</BaseLayout>

@@ -1,0 +1,82 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Image, getImage } from 'astro:assets';
+import { formatDate } from '../../lib/format';
+
+const photos = (await getCollection('gallery')).sort(
+	(a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+const full = await Promise.all(
+	photos.map(async (p) => (await getImage({ src: p.data.image, width: 1600 })).src),
+);
+---
+
+<BaseLayout
+	title="Photo gallery"
+	description="Photographs of Rose Hill, past and present."
+>
+	<div class="container section">
+		<h1>Photo gallery</h1>
+		{
+			photos.length === 0 ? (
+				<p>No photos have been posted yet. Please check back soon.</p>
+			) : (
+				<ul class="gallery">
+					{photos.map((p, i) => (
+						<li>
+							<figure>
+								<a href={full[i]}>
+									<Image
+										src={p.data.image}
+										alt={p.data.imageAlt}
+										width={480}
+										loading="lazy"
+									/>
+								</a>
+								<figcaption>
+									<strong>{p.data.title}</strong>
+									{p.data.caption && <span>{p.data.caption}</span>}
+									<span class="date">{formatDate(p.data.date)}</span>
+								</figcaption>
+							</figure>
+						</li>
+					))}
+				</ul>
+			)
+		}
+	</div>
+</BaseLayout>
+
+<style>
+	.gallery {
+		list-style: none;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+		gap: 1.5rem;
+	}
+	figure {
+		margin: 0;
+		background: var(--white);
+		border-radius: var(--radius);
+		border-top: 4px solid var(--pink);
+		overflow: hidden;
+	}
+	img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+	}
+	figcaption {
+		padding: 0.75rem 1rem 1rem;
+	}
+	figcaption span {
+		display: block;
+	}
+	.date {
+		color: var(--brown-light);
+		font-size: 0.9rem;
+	}
+</style>

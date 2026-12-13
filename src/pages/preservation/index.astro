@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EntryCard from '../../components/EntryCard.astro';
+import { statusLabels } from '../../lib/format';
+
+const items = await getCollection('preservation');
+const groups = [
+	{ status: 'in-progress', heading: 'In progress' },
+	{ status: 'planned', heading: 'Planned' },
+	{ status: 'completed', heading: 'Completed' },
+].map((g) => ({
+	...g,
+	items: items
+		.filter((i) => i.data.status === g.status)
+		.sort((a, b) => a.data.title.localeCompare(b.data.title)),
+}));
+---
+
+<BaseLayout
+	title="Preservation"
+	description="Preservation work at Rose Hill: what is planned, underway and finished."
+>
+	<div class="container section">
+		<h1>Preservation</h1>
+		<p>
+			Caring for the church, grounds and cemetery is the heart of our work.
+			Here is what we are planning, doing and have finished.
+		</p>
+		{
+			items.length === 0 && (
+				<p>No preservation projects have been posted yet. Please check back soon.</p>
+			)
+		}
+		{
+			groups.map(
+				(g) =>
+					g.items.length > 0 && (
+						<>
+							<h2>{g.heading}</h2>
+							<div class="card-grid">
+								{g.items.map((i) => (
+									<EntryCard
+										href={`/preservation/${i.id}/`}
+										title={i.data.title}
+										summary={i.data.summary}
+										badge={statusLabels[i.data.status]}
+										image={i.data.image}
+										imageAlt={i.data.imageAlt}
+									/>
+								))}
+							</div>
+						</>
+					),
+			)
+		}
+	</div>
+</BaseLayout>

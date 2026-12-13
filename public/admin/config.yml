@@ -12,8 +12,10 @@ backend:
 # Netlify deploy preview; publishing merges it into main.
 publish_mode: editorial_workflow
 
-media_folder: public/uploads
-public_folder: /uploads
+# Photos live inside src/ so Astro can resize and compress them at build time.
+# The path stored in each entry is relative to the content file.
+media_folder: src/assets/uploads
+public_folder: ../../assets/uploads
 
 site_url: https://rosehillheritagefoundation.org
 display_url: https://rosehillheritagefoundation.org

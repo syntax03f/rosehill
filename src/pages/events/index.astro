@@ -1,0 +1,66 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EntryCard from '../../components/EntryCard.astro';
+import { formatDateTime, iso, eventEnd } from '../../lib/format';
+
+const all = await getCollection('events');
+const now = new Date();
+const upcoming = all
+	.filter((e) => eventEnd(e) >= now)
+	.sort((a, b) => a.data.date.getTime() - b.data.date.getTime());
+const past = all
+	.filter((e) => eventEnd(e) < now)
+	.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+
+<BaseLayout
+	title="Events"
+	description="Upcoming and past events at the Rose Hill Heritage Foundation."
+>
+	<div class="container section">
+		<h1>Events</h1>
+
+		<h2>Upcoming events</h2>
+		{
+			upcoming.length === 0 ? (
+				<p>No events are scheduled right now. Please check back soon.</p>
+			) : (
+				<div class="card-grid">
+					{upcoming.map((e) => (
+						<EntryCard
+							href={`/events/${e.id}/`}
+							title={e.data.title}
+							summary={e.data.summary}
+							meta={formatDateTime(e.data.date)}
+							metaDateTime={iso(e.data.date)}
+							image={e.data.image}
+							imageAlt={e.data.imageAlt}
+						/>
+					))}
+				</div>
+			)
+		}
+
+		{
+			past.length > 0 && (
+				<>
+					<h2>Past events</h2>
+					<div class="card-grid">
+						{past.map((e) => (
+							<EntryCard
+								href={`/events/${e.id}/`}
+								title={e.data.title}
+								summary={e.data.summary}
+								meta={formatDateTime(e.data.date)}
+								metaDateTime={iso(e.data.date)}
+								image={e.data.image}
+								imageAlt={e.data.imageAlt}
+							/>
+						))}
+					</div>
+				</>
+			)
+		}
+	</div>
+</BaseLayout>

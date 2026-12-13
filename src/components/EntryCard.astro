@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+	href: string;
+	title: string;
+	summary: string;
+	meta?: string;
+	metaDateTime?: string;
+	image?: ImageMetadata;
+	imageAlt?: string;
+	badge?: string;
+}
+const { href, title, summary, meta, metaDateTime, image, imageAlt, badge } =
+	Astro.props;
+---
+
+<article class="card entry">
+	{image && <Image src={image} alt={imageAlt ?? ''} width={640} loading="lazy" />}
+	<h3><a href={href}>{title}</a></h3>
+	{badge && <p class="badge">{badge}</p>}
+	{meta && <p class="meta"><time datetime={metaDateTime}>{meta}</time></p>}
+	<p>{summary}</p>
+</article>
+
+<style>
+	.entry img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+		border-radius: var(--radius);
+		margin-bottom: 0.75rem;
+	}
+	.meta {
+		margin: 0 0 0.5rem;
+		font-size: 0.95rem;
+		color: var(--brown-light);
+	}
+	.badge {
+		display: inline-block;
+		margin: 0 0 0.5rem;
+		padding: 0.1rem 0.6rem;
+		background: var(--green-soft);
+		color: var(--brown);
+		border-radius: 999px;
+		font-size: 0.85rem;
+		font-weight: 600;
+	}
+</style>
