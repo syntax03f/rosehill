@@ -1,6 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import { resolveImage } from '../../lib/images';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatDateTime, iso } from '../../lib/format';
@@ -15,16 +15,34 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 const { title, date, endDate, location, summary, image, imageAlt } = entry.data;
 const img = resolveImage(image);
+const pageUrl = new URL(`/events/${entry.id}/`, Astro.site).href;
+const organization = { '@type': 'Organization', name: site.name, url: new URL('/', Astro.site).href };
+// Event photo, else the site-wide share image; omitted if neither exists.
+const ldImage = img
+	? new URL((await getImage({ src: img, width: 1200, format: 'jpg' })).src, Astro.site).href
+	: site.shareImage
+		? new URL(site.shareImage, Astro.site).href
+		: undefined;
 const eventLd = {
 	'@type': 'Event',
 	name: title,
 	description: summary,
+	...(ldImage && { image: [ldImage] }),
 	startDate: iso(date),
 	...(endDate && { endDate: iso(endDate) }),
 	eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
 	eventStatus: 'https://schema.org/EventScheduled',
 	...(location && { location: { '@type': 'Place', name: location, address: location } }),
-	organizer: { '@type': 'Organization', name: site.name, url: new URL('/', Astro.site).href },
+	organizer: organization,
+	performer: organization,
+	// Placeholder: events are listed as free. Change if an event charges admission.
+	offers: {
+		'@type': 'Offer',
+		url: pageUrl,
+		price: '0',
+		priceCurrency: 'USD',
+		availability: 'https://schema.org/InStock',
+	},
 };
 ---
 
