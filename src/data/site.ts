@@ -8,7 +8,14 @@ export const site = {
 	// Put a 1200x630 PNG or JPG in /public and enter its path, e.g. '/share.jpg'.
 	// Pages with their own photo use that photo instead.
 	shareImage: '/share.png',
-	// Time zone used to display event times. Placeholder: confirm with the foundation.
+	// Postal address of Rose Hill Baptist Church (from its public listing).
+	address: {
+		street: '2421 Rose Hill Church Ln',
+		city: 'Charlottesville',
+		state: 'VA',
+		zip: '22902',
+	},
+	// Time zone used to display event times (confirmed: East coast).
 	timeZone: 'America/New_York',
 	// Leave a URL empty until the account exists; empty links are not rendered.
 	social: {

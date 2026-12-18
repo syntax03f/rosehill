@@ -7,6 +7,9 @@ const social = [
 	{ label: 'Instagram', url: site.social.instagram },
 	{ label: 'YouTube', url: site.social.youtube },
 ].filter((s) => s.url);
+
+const { street, city, state, zip } = site.address;
+const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${street}, ${city}, ${state} ${zip}`)}`;
 ---
 
 <BaseLayout
@@ -49,10 +52,14 @@ const social = [
 		}
 
 		<h2>Location</h2>
+		<p>We care for Rose Hill Baptist Church and its grounds.</p>
+		<address>
+			{site.address.street}<br />
+			{site.address.city}, {site.address.state} {site.address.zip}
+		</address>
 		<p>
-			We care for Rose Hill Baptist Church and its grounds. A street address
-			and directions will be posted here soon. Until then, email us and we
-			will gladly help you find us or arrange a visit.
+			<a href={mapUrl} rel="noopener">Get directions</a>. Email us if you would
+			like to arrange a visit.
 		</p>
 	</div>
 </BaseLayout>
