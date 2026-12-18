@@ -14,6 +14,7 @@ const year = new Date().getFullYear();
 <footer>
 	<div class="container grid">
 		<div>
+			<img class="logo" src="/logo.svg" alt="" width="72" height="72" />
 			<h2>{site.name}</h2>
 			<p>{site.tagline}</p>
 			<p><a href={`mailto:${site.email}`}>{site.email}</a></p>
@@ -86,6 +87,10 @@ const year = new Date().getFullYear();
 	}
 	footer :global(:focus-visible) {
 		outline-color: var(--pink);
+	}
+	.logo {
+		display: block;
+		margin-bottom: 0.75rem;
 	}
 	.note {
 		font-size: 0.95rem;

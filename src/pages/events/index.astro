@@ -24,7 +24,10 @@ const past = all
 		<h2>Upcoming events</h2>
 		{
 			upcoming.length === 0 ? (
-				<p>No events are scheduled right now. Please check back soon.</p>
+				<p>
+					No events are scheduled right now. New gatherings and work days are
+					posted here as soon as they are planned, so please check back, or <a href="/newsletter/">learn about our newsletter</a>.
+				</p>
 			) : (
 				<div class="card-grid">
 					{upcoming.map((e) => (

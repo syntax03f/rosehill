@@ -22,7 +22,10 @@ const full = await Promise.all(
 		<h1>Photo gallery</h1>
 		{
 			photos.length === 0 ? (
-				<p>No photos have been posted yet. Please check back soon.</p>
+				<p>
+					No photos have been posted yet. We are gathering photographs of
+					Rose Hill, past and present. If you have one to share, please <a href="/contact/">get in touch</a>.
+				</p>
 			) : (
 				<ul class="gallery">
 					{photos.map((p, i) => (

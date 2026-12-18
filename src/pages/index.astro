@@ -5,13 +5,22 @@ import { site } from '../data/site';
 
 <BaseLayout description={site.tagline}>
 	<section class="hero">
-		<div class="container">
-			<h1>{site.name}</h1>
-			<p class="lead">{site.tagline}</p>
-			<p>
-				<a class="button" href="/volunteer/">Volunteer with us</a>
-				<a class="button secondary" href="/about/">Our mission</a>
-			</p>
+		<div class="container hero-inner">
+			<div>
+				<h1>{site.name}</h1>
+				<p class="lead">{site.tagline}</p>
+				<p>
+					Rose Hill Baptist Church is more than a building. It holds the
+					memories of the families who gathered there. Our foundation exists
+					to care for the church and its grounds and to keep those stories
+					alive for generations to come.
+				</p>
+				<p>
+					<a class="button" href="/volunteer/">Volunteer with us</a>
+					<a class="button secondary" href="/about/">Our mission</a>
+				</p>
+			</div>
+			<img class="hero-logo" src="/logo.svg" alt="" width="200" height="200" />
 		</div>
 	</section>
 
@@ -22,27 +31,43 @@ import { site } from '../data/site';
 				<h3>Preserve</h3>
 				<p>
 					Caring for the church building, grounds and cemetery so future
-					generations can experience them.
+					generations can experience them. See what is planned, underway and
+					finished on our <a href="/preservation/">preservation page</a>.
 				</p>
 			</div>
 			<div class="card">
 				<h3>Gather</h3>
 				<p>
 					Hosting community events that celebrate the history of Rose Hill
-					and bring neighbors together.
+					and bring neighbors together. Find dates on our <a href="/events/">events page</a>.
 				</p>
 			</div>
 			<div class="card">
 				<h3>Remember</h3>
 				<p>
 					Collecting photographs, stories and records of the people who
-					shaped this place.
+					shaped this place. Browse the <a href="/gallery/">photo gallery</a> and add your own memories.
 				</p>
 			</div>
 		</div>
-		<p class="placeholder-note">
-			Placeholder text. Final wording will come from the foundation.
-		</p>
+	</section>
+
+	<section class="section container">
+		<h2>Ways to take part</h2>
+		<ul class="ways">
+			<li>
+				<strong>Lend a hand.</strong> Work days, event hosting, research and
+				photography all need volunteers. <a href="/volunteer/">See how to volunteer</a>.
+			</li>
+			<li>
+				<strong>Share a memory.</strong> Do you have a photograph, a story or
+				a family connection to Rose Hill? We would love to hear it. <a href="/contact/">Get in touch</a>.
+			</li>
+			<li>
+				<strong>Stay informed.</strong> Our quarterly newsletter brings
+				preservation progress and upcoming events to your inbox. <a href="/newsletter/">Read about the newsletter</a>.
+			</li>
+		</ul>
 	</section>
 </BaseLayout>
 
@@ -52,6 +77,22 @@ import { site } from '../data/site';
 		border-bottom: 6px solid var(--pink);
 		padding-block: 4rem;
 	}
+	.hero-inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 2rem;
+	}
+	.hero-logo {
+		flex: none;
+		width: 12rem;
+		height: auto;
+	}
+	@media (max-width: 40rem) {
+		.hero-logo {
+			display: none;
+		}
+	}
 	.lead {
 		font-size: 1.35rem;
 		max-width: 40rem;
@@ -59,5 +100,12 @@ import { site } from '../data/site';
 	.button {
 		margin-right: 0.75rem;
 		margin-bottom: 0.5rem;
+	}
+	.ways {
+		max-width: 44rem;
+		padding-left: 1.25rem;
+	}
+	.ways li {
+		margin-bottom: 0.75rem;
 	}
 </style>

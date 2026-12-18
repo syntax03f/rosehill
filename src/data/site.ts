@@ -7,7 +7,7 @@ export const site = {
 	// Default preview image for shared links (Facebook, X, text messages).
 	// Put a 1200x630 PNG or JPG in /public and enter its path, e.g. '/share.jpg'.
 	// Pages with their own photo use that photo instead.
-	shareImage: '',
+	shareImage: '/share.png',
 	// Time zone used to display event times. Placeholder: confirm with the foundation.
 	timeZone: 'America/New_York',
 	// Leave a URL empty until the account exists; empty links are not rendered.
